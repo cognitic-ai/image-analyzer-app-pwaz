@@ -41,17 +41,28 @@ function WebTabsLayout() {
       }}
     >
       <WebTabs.Screen
-        name="index"
+        name="(profile)"
         options={{
-          title: "Home",
-          tabBarIcon: (props) => <MaterialIcons {...props} name="home" />,
+          title: "Profile",
+          tabBarIcon: (props) => <MaterialIcons {...props} name="pets" />,
         }}
       />
       <WebTabs.Screen
-        name="info"
+        name="(gallery)"
         options={{
-          title: "Info",
-          tabBarIcon: (props) => <MaterialIcons {...props} name="info" />,
+          title: "Gallery",
+          tabBarIcon: (props) => (
+            <MaterialIcons {...props} name="photo-library" />
+          ),
+        }}
+      />
+      <WebTabs.Screen
+        name="(care)"
+        options={{
+          title: "Care",
+          tabBarIcon: (props) => (
+            <MaterialIcons {...props} name="favorite" />
+          ),
         }}
       />
     </WebTabs>
@@ -61,24 +72,52 @@ function WebTabsLayout() {
 function NativeTabsLayout() {
   return (
     <NativeTabs>
-      <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
+      <NativeTabs.Trigger name="(profile)">
+        <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           {...Platform.select({
-            ios: { sf: { default: "house", selected: "house.fill" } },
+            ios: { sf: { default: "pawprint", selected: "pawprint.fill" } },
             default: {
-              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="home" />,
+              src: (
+                <NativeTabs.Trigger.VectorIcon
+                  family={MaterialIcons}
+                  name="pets"
+                />
+              ),
             },
           })}
         />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="info">
-        <NativeTabs.Trigger.Label>Info</NativeTabs.Trigger.Label>
+      <NativeTabs.Trigger name="(gallery)">
+        <NativeTabs.Trigger.Label>Gallery</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           {...Platform.select({
-            ios: { sf: "cursorarrow.rays" },
+            ios: {
+              sf: { default: "photo.on.rectangle", selected: "photo.fill.on.rectangle.fill" },
+            },
             default: {
-              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="info" />,
+              src: (
+                <NativeTabs.Trigger.VectorIcon
+                  family={MaterialIcons}
+                  name="photo-library"
+                />
+              ),
+            },
+          })}
+        />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="(care)">
+        <NativeTabs.Trigger.Label>Care</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          {...Platform.select({
+            ios: { sf: { default: "heart", selected: "heart.fill" } },
+            default: {
+              src: (
+                <NativeTabs.Trigger.VectorIcon
+                  family={MaterialIcons}
+                  name="favorite"
+                />
+              ),
             },
           })}
         />
